@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome: omni</title>
+<meta name="description" content="A short manual for this starter project: what it is for, the folder structure and how to start building.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root { --bg:#f7f8fa; --card:#fff; --fg:#17202a; --muted:#566371; --line:#dfe3e8; --accent:#2f5bea; --soft:#e8eefe; --code:#eef1f5; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#10141a; --card:#171d25; --fg:#e8ecf1; --muted:#9aa7b5; --line:#27303b; --accent:#7c9cff; --soft:#1c2740; --code:#1e2630; }
+}
+*, *::before, *::after { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+a { color:var(--accent); }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:1rem; top:1rem; background:var(--card); padding:.5rem .75rem; z-index:10; }
+.wrap { width:min(100% - 2rem, 62rem); margin-inline:auto; }
+header.top { border-bottom:1px solid var(--line); background:var(--card); }
+header.top .wrap { display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; align-items:center; padding:.8rem 0; }
+.brand { font-weight:700; margin-right:auto; }
+nav a { margin-right:1rem; text-decoration:none; color:var(--muted); font-size:.95rem; }
+nav a:hover { color:var(--fg); }
+.hero { display:grid; gap:2rem; grid-template-columns:1.1fr .9fr; align-items:center; padding:3.5rem 0 2.5rem; }
+.hero h1 { font-size:clamp(2rem,5vw,3rem); line-height:1.15; margin:0 0 1rem; letter-spacing:-.02em; }
+.hero p { color:var(--muted); font-size:1.1rem; margin:0 0 1rem; }
+.tag { display:inline-block; font-size:.8rem; font-weight:600; color:var(--accent); background:var(--soft); padding:.2rem .65rem; border-radius:99px; margin-bottom:1rem; }
+section { padding:2.25rem 0; }
+h2 { font-size:1.6rem; line-height:1.25; margin:0 0 .5rem; letter-spacing:-.01em; }
+h3 { font-size:1.05rem; margin:0 0 .35rem; }
+.lead { color:var(--muted); margin:0 0 1.5rem; max-width:44rem; }
+.grid { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(14rem,1fr)); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:.9rem; padding:1.1rem 1.2rem; }
+.card p { margin:0; color:var(--muted); font-size:.95rem; }
+.card .ico { width:2.4rem; height:2.4rem; margin-bottom:.6rem; color:var(--accent); }
+.two { display:grid; gap:1.5rem; grid-template-columns:1fr 1fr; align-items:start; }
+.tree { background:var(--code); border-radius:.9rem; padding:1rem 1.2rem; font:.9rem/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; overflow-x:auto; margin:0; }
+.tree b { color:var(--accent); }
+.tree i { color:var(--muted); font-style:normal; }
+ol.steps { list-style:none; margin:0; padding:0; display:grid; gap:1rem; counter-reset:s; }
+ol.steps li { counter-increment:s; display:grid; grid-template-columns:2.4rem 1fr; gap:.9rem; background:var(--card); border:1px solid var(--line); border-radius:.9rem; padding:1rem 1.2rem; }
+ol.steps li::before { content:counter(s); width:2.4rem; height:2.4rem; border-radius:50%; background:var(--accent); color:var(--bg); font-weight:700; display:grid; place-items:center; }
+ol.steps p { margin:0; color:var(--muted); font-size:.95rem; }
+code { background:var(--code); border-radius:.35rem; padding:.1rem .4rem; font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+pre { background:var(--code); border-radius:.9rem; padding:1rem 1.2rem; overflow-x:auto; margin:0; font:.9rem/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+pre span { color:var(--muted); }
+.note { border-left:4px solid var(--accent); background:var(--soft); border-radius:.5rem; padding:.9rem 1.1rem; }
+.note p { margin:0; }
+figure { margin:0; }
+figcaption { color:var(--muted); font-size:.85rem; text-align:center; margin-top:.4rem; }
+svg { max-width:100%; height:auto; display:block; }
+footer { border-top:1px solid var(--line); margin-top:2rem; padding:1.5rem 0 2.5rem; color:var(--muted); font-size:.9rem; }
+.arch { display:grid; gap:.6rem; margin:0 0 2rem; }
+.arch .cols { display:grid; grid-template-columns:1.25fr 1fr; gap:.75rem; }
+.node { background:var(--card); border:2px solid var(--line); border-radius:.9rem; padding:.9rem 1.1rem; }
+.node h3 { margin:0 0 .25rem; font-size:1.05rem; }
+.node p { margin:0 0 .5rem; color:var(--muted); font-size:.93rem; }
+.node .small { font-size:.85rem; margin:.5rem 0 0; }
+.node.core { border-color:var(--accent); background:var(--soft); }
+.node.feat { border-color:var(--accent); border-style:dashed; }
+.node.db { text-align:center; }
+.badge { display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.03em; text-transform:uppercase; background:var(--accent); color:var(--bg); padding:.1rem .55rem; border-radius:99px; margin-bottom:.4rem; }
+.badge.alt { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+.chips { display:flex; flex-wrap:wrap; gap:.35rem; }
+.chips span { background:var(--card); border:1px solid var(--line); border-radius:.45rem; padding:.05rem .55rem; font-size:.85rem; }
+.link { margin:0; text-align:center; color:var(--muted); font-size:.85rem; }
+h3.sub { font-size:1.2rem; margin:2rem 0 .4rem; }
+.flow { list-style:none; margin:0 0 .5rem; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem; }
+.flow li { position:relative; background:var(--card); border:1px solid var(--line); border-radius:.9rem; padding:.8rem 1rem; }
+.flow li:not(:last-child)::after { content:"\2192"; position:absolute; right:-1.35rem; top:50%; transform:translateY(-50%); color:var(--accent); font-weight:700; }
+.flow strong, .flow span { display:block; }
+.flow span { color:var(--muted); font-size:.9rem; }
+.grid.rules { grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr)); }
+.scroll { overflow-x:auto; }
+.tbl { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:.9rem; }
+.tbl th, .tbl td { text-align:left; vertical-align:top; padding:.65rem .9rem; border-bottom:1px solid var(--line); font-size:.94rem; }
+.tbl th { color:var(--muted); font-weight:600; }
+.tbl tr:last-child td { border-bottom:0; }
+.hero { margin-top:1.25rem; padding:3rem 2rem; border-radius:1.5rem; background:linear-gradient(135deg,var(--soft),transparent 75%); }
+.cta { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.25rem; }
+.btn { display:inline-block; background:var(--accent); color:var(--bg); font-weight:600; text-decoration:none; padding:.6rem 1.1rem; border-radius:.6rem; }
+.btn.alt { background:transparent; color:var(--accent); border:2px solid var(--accent); padding:.5rem 1rem; }
+footer p { margin:.25rem 0; }
+@media (max-width:48rem) { .hero, .two, .arch .cols { grid-template-columns:1fr; } .hero { padding:1.75rem 1.1rem; } .flow { grid-template-columns:1fr; gap:1.5rem; } .flow li:not(:last-child)::after { content:"\2193"; right:auto; left:50%; top:auto; bottom:-1.4rem; transform:translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="wrap">
+  <span class="brand">omni</span>
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#structure">Structure</a><a href="#process">Process</a></nav>
+</div></header>
+<main id="content" class="wrap">
+
+<section class="hero" style="grid-template-columns:1fr">
+  <div>
+    <span class="tag">Stack-neutral starter guide</span>
+    <h1>Welcome. Bring your idea; the stack can come later.</h1>
+    <p>This is a guide for building with an AI coding agent, not a runnable application. Nothing is prebuilt. It gives you both a shared map of where things go.</p>
+    <div class="cta"><a class="btn" href="#process">How to start</a><a class="btn alt" href="#structure">See the structure</a></div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>What it is for</h2>
+  <p class="lead">Agents tend to scatter files as a project grows, and a later change can break what already worked. A fixed structure keeps each part in its own place.</p>
+  <div class="grid">
+    <div class="card"><h3>You choose what</h3><p>Describe what you want to see and how it should behave. Skip what you don't know.</p></div>
+    <div class="card"><h3>The agent chooses how</h3><p>It picks the simplest stack that fits and tells you why in plain words.</p></div>
+    <div class="card"><h3>The structure stays</h3><p>Whatever the stack, essentials and extras are kept apart.</p></div>
+  </div>
+</section>
+
+<section id="structure">
+  <h2>The structure</h2>
+  <p class="lead">Your agent creates these folders as it builds, only where they're needed.</p>
+  <div class="arch">
+    <div class="node"><span class="badge alt">Wiring</span><h3><code>app/</code></h3><p>Connects everything: entry point, routing, layouts.</p></div>
+    <p class="link">loads &darr;</p>
+    <div class="cols">
+      <div class="node core"><span class="badge">Essentials</span><h3><code>core/</code></h3><p>What the product can't work without. Works on its own.</p><div class="chips"><span>Home</span><span>Products</span><span>Checkout</span></div></div>
+      <div class="node feat"><span class="badge alt">Optional</span><h3><code>features/&lt;name&gt;/</code></h3><p>Extras that use core. Add, remove or swap them.</p><div class="chips"><span>Card payment</span><span>Reviews</span><span>Blog</span></div></div>
+    </div>
+    <p class="link">The chips show a shop as an example. Features use core; core never uses features. Removing a feature keeps your stored data unless you ask to delete it.</p>
+  </div>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Where does it go?</th><th>Place</th></tr></thead>
+    <tbody>
+      <tr><td>Something the product can't work without</td><td><code>core/</code></td></tr>
+      <tr><td>Something you could drop and still have a product</td><td><code>features/&lt;name&gt;/</code></td></tr>
+      <tr><td>Routing and connecting the parts</td><td><code>app/</code></td></tr>
+      <tr><td>Passwords and keys</td><td><code>.env</code>, never committed</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="process">
+  <h2>How to start</h2>
+  <ol class="steps">
+    <li><div><h3>Open this folder in your AI agent</h3><p>The agent reads <code>AGENTS.md</code> for the rules.</p></div></li>
+    <li><div><h3>Say what you want to build</h3><p>Include anything you've decided: look, pages, who can log in.</p></div></li>
+    <li><div><h3>Check the plan</h3><p>If your request is brief, you get a short plan to approve first.</p></div></li>
+    <li><div><h3>Try it, then iterate</h3><p>You get an early version and the command to run it.</p></div></li>
+  </ol>
+</section>
+
+<section>
+  <div class="note"><p>This starter keeps work organized. It doesn't check that code works or is secure, so review what gets built. This page can be deleted once your project has its own.</p></div>
+</section>
+</main>
+<footer><div class="wrap">
+  <p>Made by Aileen Suarez. See more at <a href="https://codigoai.dev" rel="noopener">codigoai.dev</a>.</p>
+  <p>Free to use under the MIT License.</p>
+</div></footer>
+</body>
+</html>

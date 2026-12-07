@@ -1,0 +1,82 @@
+# omni: agent guide
+
+A stack-neutral starter guide, not a runnable application: a map of where files go. It ships no code, theme or tooling. You choose the stack, then build inside this structure.
+
+## Architecture contract
+- `app/`: wiring only (entry point, routing, layouts, loading features).
+- `core/`: what the product can't work without, plus shared plumbing. Works on its own.
+- `features/<name>/`: optional extras that use core and plug into spots that core offers.
+- Core never imports from `features/` or `app/`. Core data never references feature data.
+- Core and features share one shape (see Folders). Create folders and files as they're needed; the architecture itself is not optional.
+- Before building, state the core/feature split. When reviewing, judge against these rules.
+
+## 1. Decide
+- **Read first:** `README.md` and any `manifest.json` in `core/` and `features/`. Extend what exists before making something similar. Keep the stack already chosen.
+- **Clear request:** build. State any assumptions in one line.
+- **Unknown what to build:** ask one open question ("What do you want to build? Include anything you've decided; skip what you don't know") and nothing else.
+- **Thin or unsure:** reply with a short plan (what you understood, the look, pages or screens in one line each) ending "Say go, or tell me what to change." Build after approval.
+- Ask only what users see and feel, never how to build it. Never send a list of questions.
+- **Sort the project** (a shop: home, products, cart and checkout are core; each payment method and reviews are features; checkout offers a payment spot). Never an "essential feature".
+
+## 2. Choose the stack
+- Use what the user named. Otherwise pick the simplest that fits, and say which and why in plain words. No build step or server if plain files do the job.
+- Only the libraries the project needs. No Docker, ORM or UI library by default.
+- Follow the stack's own conventions for file names and tooling. Where it requires a folder (a `src/`, a routes folder), keep `app/`, `core/` and `features/` inside it or let that folder be `app/`.
+
+## 3. Folders
+```
+core/ or features/<name>/
+├── manifest.json
+├── frontend/     # pages, components, styles
+├── backend/      # logic, data access, API, index (what others may import)
+├── database/     # migrations and sample data
+└── content/      # fixed text and data
+```
+Tests sit beside the code they test.
+
+### Manifest
+Core and every feature have one, with these names in any stack. Omit the lists you don't use.
+```json
+{ "id": "reviews", "enabled": true, "requires": [],
+  "pages": [{ "path": "/reviews", "label": "Reviews", "area": "public", "component": "ReviewsPage", "nav": 20 }],
+  "api": [{ "path": "/api/reviews", "handler": "reviews" }],
+  "slots": [{ "name": "product.aside", "component": "ProductReviews", "order": 10 }] }
+```
+- `pages`: screens or commands. `area`: `public` or `app` (signed-in or tool). `nav`: menu order; omit to hide.
+- `slots`: what this module puts into spots that others offer. `component` and `handler` name its own code.
+- `requires`: other features it needs, never core. One way only, no cycles. Use another feature only through its index.
+- Features reach core data through core's backend, not by querying its tables.
+
+### Wiring
+- Core only declares a spot (an interface, registry or injected component it owns) and renders or calls whatever is registered. `app/` reads the manifests and fills the spots, the way the stack normally does it. An empty spot is fine.
+- A manifest does nothing by itself: build wiring that honors it. A disabled feature, and any that requires it, adds no routes, menu items or slot content. A missing requirement or a cycle turns the affected features off and says why.
+- Adding or removing a feature needs no core edits.
+
+### Turn off or remove
+- **Turn off:** `"enabled": false`. Nothing is deleted, and its migrations stay.
+- **Remove** (not while another feature requires it): delete its code and wiring. If it has migrations, keep the folder as a stub holding only `database/` and `manifest.json` set to `"enabled": false, "retired": true`. Wiring ignores it; the migration runner still reads it. Without migrations, delete the whole folder.
+- Stored data and migration history are kept either way. Deleting data is a separate step: only when the user asks, after saying what will be lost.
+
+Build core first, then features: data, then logic, then UI. Show a thin first version early.
+
+## 4. Rules
+SEO, semantics and security apply even when the user never mentions them.
+
+- **Public pages (SEO):** real HTML from the server or build, unique title and description, one canonical, sitemap, robots, crawlable links, fast. Private tools skip this and stay `noindex`.
+- **All pages:** one `<h1>`, semantic elements, labels, alt text, keyboard use, contrast, phones.
+- **Shared nav and footer:** built once, never repeated per page.
+- **Error pages** (404, 401, 403, 500) where they apply, with fixed messages and no error details.
+- **Security:** check permission on the server, validate input, parameterized queries, no unsanitized HTML, secrets in `.env` (never committed).
+- **Login** only if asked, as a feature; no open sign-up unless asked.
+- Free by default: no paid or third-party service unless asked. No duplicate code. Delete what you don't use.
+
+## 5. Design
+No look ships on purpose. Design one for this product: its own palette, type and spacing, clear hierarchy, styled hover, focus, empty, loading and error states. If undecided, include light and dark and subtle motion that respects reduced-motion settings.
+
+## 6. Done when
+- It builds and tests pass (where the stack has them). You ran it, loaded every page with no errors, and checked desktop and phone width.
+- If there are features: core runs with all of them off; a disabled one adds no routes, menu items or slot content; a missing requirement is reported clearly; removing one leaves no broken imports. Restore your test changes.
+- Verify with the real framework, dependencies and types. Stand-ins don't count as verifying the app.
+- If something can't be installed or run, finish what you can and don't recreate frameworks, drivers or package APIs to get around it. Don't call it done: list the blocked checks and how to run them, in your reply and the README.
+- `welcome.html` is deleted, unless the user wants to keep it.
+- `README.md` describes this project: stack, structure and how to run it. The user has the link and the run command.
