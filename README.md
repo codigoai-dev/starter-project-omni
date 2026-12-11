@@ -1,6 +1,10 @@
-# omni
+# Free AI Coding Project Structure Guide for Any Stack
 
-**A stack-neutral starter guide, not a runnable application.** It's for building a project with an AI coding agent when you haven't picked a tech stack. Tell your agent what you want; it chooses the simplest stack that fits and builds inside a clear structure, so the project stays organized as it grows. Nothing is prebuilt: no code, theme or features.
+A free, stack-neutral project structure guide for building with an AI coding agent. Tell your agent what you want; it chooses a suitable stack and organizes core, optional features and app wiring. This is a guide, not a runnable template: no runtime code, theme or features are included.
+
+[Free AI coding project structure guide: purpose and structure](https://codigoai.dev/library/stacks/omni).
+
+Related: [Next.js + PostgreSQL](https://github.com/codigoai-dev/starter-project-nextjs-postgres) · [React + FastAPI](https://github.com/codigoai-dev/starter-project-react-fastapi-postgres) · [React + Go + PostgreSQL](https://github.com/codigoai-dev/starter-project-react-go-postgres) · [All starter projects](https://codigoai.dev/library/stacks).
 
 It guides where things go. It doesn't check that the code works or is secure, so review what gets built.
 
