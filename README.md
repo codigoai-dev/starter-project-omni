@@ -4,7 +4,7 @@ A free, stack-neutral project structure guide for building with an AI coding age
 
 [Free AI coding project structure guide: purpose and structure](https://codigoai.dev/library/stacks/omni).
 
-Related: [Next.js + PostgreSQL](https://github.com/codigoai-dev/starter-project-nextjs-postgres) · [React + FastAPI](https://github.com/codigoai-dev/starter-project-react-fastapi-postgres) · [React + Go + PostgreSQL](https://github.com/codigoai-dev/starter-project-react-go-postgres) · [All starter projects](https://codigoai.dev/library/stacks).
+Related: [Next.js + PostgreSQL](https://github.com/codigoai-dev/starter-project-nextjs-postgres) · [React + FastAPI](https://github.com/codigoai-dev/starter-project-react-fastapi-postgres) · [React + Go + PostgreSQL](https://github.com/codigoai-dev/starter-project-react-go-postgres) · [All starter templates](https://codigoai.dev/library/stacks).
 
 It guides where things go. It doesn't check that the code works or is secure, so review what gets built.
 
