@@ -1,12 +1,10 @@
 # Free AI Coding Project Structure Guide for Any Stack
 
-A free, stack-neutral project structure guide for building with an AI coding agent. Tell your agent what you want; it chooses a suitable stack and organizes core, optional features and app wiring. This is a guide, not a runnable template: no runtime code, theme or features are included.
+Omni is CodigoAi's stack-neutral guide for building with a coding agent. You choose the stack, design and features. Omni provides the project structure before you add a runtime. That gives you room to choose your tools and can save agent credits on rework.
 
 [Free AI coding project structure guide: purpose and structure](https://codigoai.dev/library/stacks/omni).
 
 Related: [Next.js + PostgreSQL](https://github.com/codigoai-dev/starter-project-nextjs-postgres) · [React + FastAPI](https://github.com/codigoai-dev/starter-project-react-fastapi-postgres) · [React + Go + PostgreSQL](https://github.com/codigoai-dev/starter-project-react-go-postgres) · [All starter templates](https://codigoai.dev/library/stacks).
-
-It guides where things go. It doesn't check that the code works or is secure, so review what gets built.
 
 ## Start
 
@@ -31,11 +29,9 @@ core/               what the product can't work without, plus shared plumbing
 features/<name>/    optional extras, one folder each
 ```
 
-- **Core** works on its own. **Features** use core and can be added, removed, turned off or swapped; core never uses them.
-- For a shop: products and checkout are core; each payment method and reviews are features.
-- Why: files have assigned places, changes stay in one folder, and parts can be removed safely.
+Core works on its own. For a shop, put the catalogue and checkout in core and add reviews as a removable feature.
 
-Agents: read `AGENTS.md`.
+Follow [AGENTS.md](AGENTS.md) for module boundaries, stack selection and the security baseline. Use the chosen stack to implement and verify those controls.
 
 ## License
 

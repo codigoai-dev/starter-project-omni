@@ -1,14 +1,30 @@
 # omni: agent guide
 
-A stack-neutral starter guide, not a runnable application: a map of where files go. It ships no code, theme or tooling. You choose the stack, then build inside this structure.
+Choose the simplest stack that fits the requested project. Use the structure below to keep each change easy to locate and review.
+
+Add the code and dependencies the requested workflow needs. Inspect the relevant modules first. Reuse shared design primitives and module wiring. Choose a theme, authentication and optional modules when the project calls for them.
 
 ## Architecture contract
+
 - `app/`: wiring only (entry point, routing, layouts, loading features).
 - `core/`: what the product can't work without, plus shared plumbing. Works on its own.
 - `features/<name>/`: optional extras that use core and plug into spots that core offers.
 - Core never imports from `features/` or `app/`. Core data never references feature data.
 - Core and features share one shape (see Folders). Create folders and files as they're needed; the architecture itself is not optional.
 - Before building, state the core/feature split. When reviewing, judge against these rules.
+
+## Security baseline
+
+Apply security as you build. Decide who may use each route or action and what data it may read or change. Match additional controls to the app's data and exposure.
+
+- Validate request data on the server, including route parameters, headers you rely on and uploads. Use the validated fields to build database queries and return only the data the caller may see. Escape untrusted output and sanitize user HTML if you render it.
+- Enforce permission and record ownership on every restricted server request. Deny access unless the policy allows it. Use the app's authentication requirements to choose a sign-in approach. Add public registration only when the project needs it.
+- Keep secrets out of Git, logs and client code. Use least-privilege credentials and preserve the stack's request protections. Apply CSRF protection to cookie-authenticated writes and abuse limits to public forms and sign-in where relevant.
+- Test invalid input and verify that unauthenticated or unauthorized requests cannot read or change restricted records. Verify protections in the deployment configuration before launch. Structural checks cover module boundaries. Use runtime tests and review for security behavior. See [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/).
+
+### Stack-specific guidance
+
+Choose the stack's server-side validators, access checks and database driver or ORM. Bind values in SQL or construct document queries from allowlisted fields. Document how to run the runtime checks in the resulting project.
 
 ## 1. Decide
 - **Read first:** `README.md` and any `manifest.json` in `core/` and `features/`. Extend what exists before making something similar. Keep the stack already chosen.
@@ -20,7 +36,7 @@ A stack-neutral starter guide, not a runnable application: a map of where files 
 
 ## 2. Choose the stack
 - Use what the user named. Otherwise pick the simplest that fits, and say which and why in plain words. No build step or server if plain files do the job.
-- Only the libraries the project needs. No Docker, ORM or UI library by default.
+- Add Docker, an ORM or a UI library when the project needs it.
 - Follow the stack's own conventions for file names and tooling. Where it requires a folder (a `src/`, a routes folder), keep `app/`, `core/` and `features/` inside it or let that folder be `app/`.
 
 ## 3. Folders
@@ -57,17 +73,14 @@ Core and every feature have one, with these names in any stack. Omit the lists y
 - **Remove** (not while another feature requires it): delete its code and wiring. If it has migrations, keep the folder as a stub holding only `database/` and `manifest.json` set to `"enabled": false, "retired": true`. Wiring ignores it; the migration runner still reads it. Without migrations, delete the whole folder.
 - Stored data and migration history are kept either way. Deleting data is a separate step: only when the user asks, after saying what will be lost.
 
-Build core first, then features: data, then logic, then UI. Show a thin first version early.
+Build the essential workflow in core, then add optional modules as needed. Start with the data, API or UI contract that the first workflow depends on.
 
 ## 4. Rules
-SEO, semantics and security apply even when the user never mentions them.
-
 - **Public pages (SEO):** real HTML from the server or build, unique title and description, one canonical, sitemap, robots, crawlable links, fast. Private tools skip this and stay `noindex`.
 - **All pages:** one `<h1>`, semantic elements, labels, alt text, keyboard use, contrast, phones.
 - **Shared nav and footer:** built once, never repeated per page.
 - **Error pages** (404, 401, 403, 500) where they apply, with fixed messages and no error details.
-- **Security:** check permission on the server, validate input, parameterized queries, no unsanitized HTML, secrets in `.env` (never committed).
-- **Login** only if asked, as a feature; no open sign-up unless asked.
+- Keep sign-in in an optional feature when the workflow requires it.
 - Free by default: no paid or third-party service unless asked. No duplicate code. Delete what you don't use.
 
 ## 5. Design
