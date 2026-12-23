@@ -27,7 +27,8 @@ Apply security as you build. Decide who may use each route or action and what da
 Choose the stack's server-side validators, access checks and database driver or ORM. Bind values in SQL or construct document queries from allowlisted fields. Document how to run the runtime checks in the resulting project.
 
 ## 1. Decide
-- **Read first:** `README.md` and any `manifest.json` in `core/` and `features/`. Extend what exists before making something similar. Keep the stack already chosen.
+- **Read first:** `README.md` and any `manifest.json` in `core/` and `features/`. Keep the stack already chosen.
+- **Reuse first.** Search the owning module and shared core for existing components, styles, routes, and helpers. Reuse or extend an existing implementation when its behavior fits. For UI, reuse components when their behavior and accessibility fit. Share button and input styles, variants, and design tokens while preserving each element’s HTML semantics, keyboard behavior, and focus states. Update shared styles in the component or theme.
 - **Clear request:** build. State any assumptions in one line.
 - **Unknown what to build:** ask one open question ("What do you want to build? Include anything you've decided; skip what you don't know") and nothing else.
 - **Thin or unsure:** reply with a short plan (what you understood, the look, pages or screens in one line each) ending "Say go, or tell me what to change." Build after approval.
@@ -81,12 +82,13 @@ Build the essential workflow in core, then add optional modules as needed. Start
 - **Shared nav and footer:** built once, never repeated per page.
 - **Error pages** (404, 401, 403, 500) where they apply, with fixed messages and no error details.
 - Keep sign-in in an optional feature when the workflow requires it.
-- Free by default: no paid or third-party service unless asked. No duplicate code. Delete what you don't use.
+- Free by default: no paid or third-party service unless asked. Delete what you don't use.
 
 ## 5. Design
 No look ships on purpose. Design one for this product: its own palette, type and spacing, clear hierarchy, styled hover, focus, empty, loading and error states. If undecided, include light and dark and subtle motion that respects reduced-motion settings.
 
 ## 6. Done when
+- Review the diff for duplicated behavior and styles. Keep feature-specific code with its owner and extract shared code when multiple callers need the same behavior.
 - It builds and tests pass (where the stack has them). You ran it, loaded every page with no errors, and checked desktop and phone width.
 - If there are features: core runs with all of them off; a disabled one adds no routes, menu items or slot content; a missing requirement is reported clearly; removing one leaves no broken imports. Restore your test changes.
 - Verify with the real framework, dependencies and types. Stand-ins don't count as verifying the app.
